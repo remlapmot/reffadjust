@@ -1,6 +1,7 @@
 * 2023-01-25 Examples from reffadjust4nlcom helpfile
 
 cscript reffadjust4nlcom adofiles reffadjust4nlcom
+set varabbrev off
 
 about
 

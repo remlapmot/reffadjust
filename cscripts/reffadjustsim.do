@@ -1,6 +1,7 @@
 * 2023-01-25 reffadjustsim cscript
 
 cscript reffadjustsim adofiles reffadjustsim
+set varabbrev off
 
 about
 
