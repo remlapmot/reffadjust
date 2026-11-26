@@ -229,8 +229,8 @@ variances and covariances
 <br><br>
     <span class=result>Example 3: based on xtmixed helpfile</span>
     <span class=input>. </span><span class=result>webuse nlswork, clear</span>
-    <span class=input>. </span><span class=result>version 12: xtmixed ln_wage grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || idcode:</span>
-        <span class=result>tenure, cov(uns) var</span>
+    <span class=input>. </span><span class=result>version 12: xtmixed ln_wage grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure ||</span>
+        <span class=result>idcode: tenure, cov(uns) var</span>
     <span class=input>. </span><span class=result>version 12: reffadjustsim _cons tenure, eqn(idcode) seed(12345)</span>
     <span class=input>. </span><span class=result>mixed ln_wage grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || idcode: tenure,</span>
         <span class=result>cov(uns)</span>
