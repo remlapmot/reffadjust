@@ -187,11 +187,11 @@ BODY{background-color: ffffff;
 <br><br>
     <span class=result>Example 3: based on xtmixed helpfile</span>
     <span class=input>. </span><span class=result>webuse nlswork, clear</span>
-    <span class=input>. </span><span class=result>version 12: xtmixed ln_w grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || idcode:</span>
+    <span class=input>. </span><span class=result>version 12: xtmixed ln_wage grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || idcode:</span>
         <span class=result>tenure, cov(uns) var</span>
     <span class=input>. </span><span class=result>version 12: reffadjust4nlcom _cons tenure, eqn(idcode)</span>
     <span class=input>. </span><span class=result>nlcom `r(beta_tenure)'</span>
-    <span class=input>. </span><span class=result>mixed ln_w grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || idcode: tenure,</span>
+    <span class=input>. </span><span class=result>mixed ln_wage grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || idcode: tenure,</span>
         <span class=result>cov(uns)</span>
     <span class=input>. </span><span class=result>reffadjust4nlcom _cons tenure, eqn(idcode)</span>
     <span class=input>. </span><span class=result>nlcom `r(beta_tenure)'</span>
@@ -220,13 +220,13 @@ BODY{background-color: ffffff;
 <br><br>
     <span class=result>Example 6: repeated group variable</span>
     <span class=input>. </span><span class=result>webuse nlswork, clear</span>
-    <span class=input>. </span><span class=result>version 12: xtmixed ln_w grade age || idcode: tenure union, cov(uns) || idcode: race,</span>
+    <span class=input>. </span><span class=result>version 12: xtmixed ln_wage grade age || idcode: tenure union, cov(uns) || idcode: race,</span>
         <span class=result>cov(uns) var</span>
     <span class=input>. </span><span class=result>version 12: reffadjust4nlcom tenure union, eqn(idcode) sub(1)</span>
     <span class=input>. </span><span class=result>nlcom `r(beta_union)'</span>
     <span class=input>. </span><span class=result>version 12: reffadjust4nlcom race _cons, eqn(idcode) sub(2)</span>
     <span class=input>. </span><span class=result>nlcom `r(beta__cons)'</span>
-    <span class=input>. </span><span class=result>mixed ln_w grade age || idcode: tenure union, cov(uns) || idcode: race, cov(uns)</span>
+    <span class=input>. </span><span class=result>mixed ln_wage grade age || idcode: tenure union, cov(uns) || idcode: race, cov(uns)</span>
     <span class=input>. </span><span class=result>reffadjust4nlcom tenure union, eqn(idcode) sub(1)</span>
     <span class=input>. </span><span class=result>nlcom `r(beta_union)'</span>
     <span class=input>. </span><span class=result>reffadjust4nlcom race _cons, eqn(idcode) sub(2)</span>

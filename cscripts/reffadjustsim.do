@@ -66,11 +66,11 @@ reffadjustsim cons_1 cons_2, eqn(RP2) mcmcsum
 
 // Example 3: based on xtmixed helpfile
 webuse nlswork, clear
-version 12: xtmixed ln_w grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || idcode: tenure, cov(uns) var
+version 12: xtmixed ln_wage grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || idcode: tenure, cov(uns) var
 version 12: reffadjustsim _cons tenure, eqn(idcode) seed(12345)
-version 13: mixed ln_w grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || idcode: tenure, cov(uns)
+version 13: mixed ln_wage grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || idcode: tenure, cov(uns)
 reffadjustsim _cons tenure, eqn(idcode) seed(12345)
-mixed ln_w grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || idcode: tenure, cov(uns)
+mixed ln_wage grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || idcode: tenure, cov(uns)
 reffadjustsim _cons tenure, eqn(idcode) seed(12345)
 
 // Example 4: based on xtmelogit helpfile
@@ -95,12 +95,12 @@ reffadjustsim _cons visit, eqn(subject) seed(12345)
 
 // Example 6: repeated group variable
 webuse nlswork, clear
-version 12: xtmixed ln_w grade age || idcode: tenure union, cov(uns) || idcode: race, cov(uns) var
+version 12: xtmixed ln_wage grade age || idcode: tenure union, cov(uns) || idcode: race, cov(uns) var
 version 12: reffadjustsim tenure union, eqn(idcode) sub(1) seed(12345)
 version 12: reffadjustsim race _cons, eqn(idcode) sub(2) seed(12345)
-version 13: mixed ln_w grade age || idcode: tenure union, cov(uns) || idcode: race, cov(uns)
+version 13: mixed ln_wage grade age || idcode: tenure union, cov(uns) || idcode: race, cov(uns)
 reffadjustsim tenure union, eqn(idcode) sub(1) seed(12345)
 reffadjustsim race _cons, eqn(idcode) sub(2) seed(12345)
-mixed ln_w grade age || idcode: tenure union, cov(uns) || idcode: race, cov(uns)
+mixed ln_wage grade age || idcode: tenure union, cov(uns) || idcode: race, cov(uns)
 reffadjustsim tenure union, eqn(idcode) sub(1) seed(12345)
 reffadjustsim race _cons, eqn(idcode) sub(2) seed(12345)

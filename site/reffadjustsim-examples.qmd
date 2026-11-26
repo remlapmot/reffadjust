@@ -118,13 +118,13 @@ reffadjustsim cons_1 cons_2, eqn(RP2) mcmcsum
 
 ```{stata}
 webuse nlswork, clear
-version 12: xtmixed ln_w grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || ///
+version 12: xtmixed ln_wage grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || ///
     idcode: tenure, cov(uns) var
 version 12: reffadjustsim _cons tenure, eqn(idcode) seed(12345)
 ```
 
 ```{stata}
-mixed ln_w grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || ///
+mixed ln_wage grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || ///
     idcode: tenure, cov(uns)
 reffadjustsim _cons tenure, eqn(idcode) seed(12345)
 ```
@@ -163,14 +163,14 @@ reffadjustsim _cons visit, eqn(subject) seed(12345)
 
 ```{stata}
 webuse nlswork, clear
-version 12: xtmixed ln_w grade age || idcode: tenure union, cov(uns) || ///
+version 12: xtmixed ln_wage grade age || idcode: tenure union, cov(uns) || ///
     idcode: race, cov(uns) var
 version 12: reffadjustsim tenure union, eqn(idcode) sub(1) seed(12345)
 version 12: reffadjustsim race _cons, eqn(idcode) sub(2) seed(12345)
 ```
 
 ```{stata}
-mixed ln_w grade age || idcode: tenure union, cov(uns) || idcode: race, ///
+mixed ln_wage grade age || idcode: tenure union, cov(uns) || idcode: race, ///
     cov(uns)
 reffadjustsim tenure union, eqn(idcode) sub(1) seed(12345)
 reffadjustsim race _cons, eqn(idcode) sub(2) seed(12345)

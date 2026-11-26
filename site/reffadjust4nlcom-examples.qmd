@@ -130,14 +130,14 @@ mcmcsum beta_cons_2, variables
 
 ```{stata}
 webuse nlswork, clear
-version 12: xtmixed ln_w grade age c.age#c.age ttl_exp tenure ///
+version 12: xtmixed ln_wage grade age c.age#c.age ttl_exp tenure ///
     c.tenure#c.tenure || idcode: tenure, cov(uns) var
 version 12: reffadjust4nlcom _cons tenure, eqn(idcode)
 nlcom `r(beta_tenure)'
 ```
 
 ```{stata}
-mixed ln_w grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || ///
+mixed ln_wage grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || ///
         idcode: tenure, cov(uns)
 reffadjust4nlcom _cons tenure, eqn(idcode)
 nlcom `r(beta_tenure)'
@@ -179,7 +179,7 @@ nlcom `r(beta_visit)'
 
 ```{stata}
 webuse nlswork, clear
-version 12: xtmixed ln_w grade age || idcode: tenure union, cov(uns) || ///
+version 12: xtmixed ln_wage grade age || idcode: tenure union, cov(uns) || ///
     idcode: race, cov(uns) var
 version 12: reffadjust4nlcom tenure union, eqn(idcode) sub(1)
 nlcom `r(beta_union)'
@@ -188,7 +188,7 @@ nlcom `r(beta__cons)'
 ```
 
 ```{stata}
-mixed ln_w grade age || idcode: tenure union, cov(uns) || idcode: race, ///
+mixed ln_wage grade age || idcode: tenure union, cov(uns) || idcode: race, ///
     cov(uns)
 reffadjust4nlcom tenure union, eqn(idcode) sub(1)
 nlcom `r(beta_union)'

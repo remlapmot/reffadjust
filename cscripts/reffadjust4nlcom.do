@@ -79,13 +79,13 @@ mcmcsum beta_cons_2, variables
 
 // Example 3: based on xtmixed helpfile
 webuse nlswork, clear
-version 12: xtmixed ln_w grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || idcode: tenure, cov(uns) var
+version 12: xtmixed ln_wage grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || idcode: tenure, cov(uns) var
 version 12: reffadjust4nlcom _cons tenure, eqn(idcode)
 nlcom `r(beta_tenure)'
-version 13: mixed ln_w grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || idcode: tenure, cov(uns)
+version 13: mixed ln_wage grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || idcode: tenure, cov(uns)
 reffadjust4nlcom _cons tenure, eqn(idcode)
 nlcom `r(beta_tenure)'
-mixed ln_w grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || idcode: tenure, cov(uns)
+mixed ln_wage grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || idcode: tenure, cov(uns)
 reffadjust4nlcom _cons tenure, eqn(idcode)
 nlcom `r(beta_tenure)'
 
@@ -115,17 +115,17 @@ nlcom `r(beta_visit)'
 
 // Example 6: repeated group variable
 webuse nlswork, clear
-version 12: xtmixed ln_w grade age || idcode: tenure union, cov(uns) || idcode: race, cov(uns) var
+version 12: xtmixed ln_wage grade age || idcode: tenure union, cov(uns) || idcode: race, cov(uns) var
 version 12: reffadjust4nlcom tenure union, eqn(idcode) sub(1)
 nlcom `r(beta_union)'
 version 12: reffadjust4nlcom race _cons, eqn(idcode) sub(2)
 nlcom `r(beta__cons)'
-version 13: mixed ln_w grade age || idcode: tenure union, cov(uns) || idcode: race, cov(uns)
+version 13: mixed ln_wage grade age || idcode: tenure union, cov(uns) || idcode: race, cov(uns)
 reffadjust4nlcom tenure union, eqn(idcode) sub(1)
 nlcom `r(beta_union)'
 reffadjust4nlcom race _cons, eqn(idcode) sub(2)
 nlcom `r(beta__cons)'
-mixed ln_w grade age || idcode: tenure union, cov(uns) || idcode: race, cov(uns)
+mixed ln_wage grade age || idcode: tenure union, cov(uns) || idcode: race, cov(uns)
 reffadjust4nlcom tenure union, eqn(idcode) sub(1)
 nlcom `r(beta_union)'
 reffadjust4nlcom race _cons, eqn(idcode) sub(2)
