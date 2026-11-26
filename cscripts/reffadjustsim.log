@@ -1,8 +1,9 @@
 -------------------------------------------------------------------------------
       name:  reffadjustsim
-       log:  /Users/tom/Documents/GitHub/reffadjust/cscripts/reffadjustsim.log
+       log:  /Users/eptmp/Documents/GitHub/reffadjust/cscripts/reffadjustsim.lo
+> g
   log type:  text
- opened on:   9 Oct 2026, 14:07:47
+ opened on:  26 Nov 2026, 10:11:31
 
 . * 2023-01-25 reffadjustsim cscript
 . 
@@ -10,17 +11,19 @@
 ------------------------------------------------------------BEGIN reffadjustsim
 
 -> which reffadjustsim, usesysdir
-/Users/tom/Documents/GitHub/reffadjust/reffadjustsim.ado
+/Users/eptmp/Documents/GitHub/reffadjust/reffadjustsim.ado
 *! version 1.3.0 9jul2026 Tom Palmer & Corrie Macdonald-Wallis
+
+. set varabbrev off
 
 . 
 . about
 
 StataNow/MP 19.5 for Unix (Apple Silicon)
-Revision 12 Aug 2026
+Revision 04 Nov 2026
 Copyright 1985-2025 StataCorp LLC
 
-Total usable memory: 16.00 GB
+Total usable memory: 18.00 GB
 
 Stata license: Unlimited-user 2-core network, expiring 29 Jan 2027
 Serial number: 501909307934
@@ -49,11 +52,11 @@ Serial number: 501909307934
 > andlrt) batch
  
  --- Begin MLwiN error log --- 
-MLN - Software for N-level analysis.   Fri 09 Oct 2026 13:07:47
+MLN - Software for N-level analysis.   Thu 26 Nov 2026 10:11:32
 
-/var/folders/9j/bw4vdrw94yndry3z9cv8ms1m0000gn/T//St00260.000002
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000002
 
-/var/folders/9j/bw4vdrw94yndry3z9cv8ms1m0000gn/T//St00260.000006
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000006
  --- End MLwiN error log --- 
 
 Warning: getversion plugin could not be loaded
@@ -68,7 +71,7 @@ Estimation algorithm: IGLS
          school |       65          2       62.4        198
 -----------------------------------------------------------
 
-Run time (seconds)   =       0.04
+Run time (seconds)   =       0.08
 Number of iterations =          4
 Log likelihood       =  -4658.435
 Deviance             =    9316.87
@@ -120,11 +123,11 @@ Please compare with default output which reports median & centiles.
 > andlrt) batch
  
  --- Begin MLwiN error log --- 
-MLN - Software for N-level analysis.   Fri 09 Oct 2026 13:07:47
+MLN - Software for N-level analysis.   Thu 26 Nov 2026 10:11:32
 
-/var/folders/9j/bw4vdrw94yndry3z9cv8ms1m0000gn/T//St00260.000002
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000002
 
-/var/folders/9j/bw4vdrw94yndry3z9cv8ms1m0000gn/T//St00260.000006
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000006
  --- End MLwiN error log --- 
 
 Warning: getversion plugin could not be loaded
@@ -139,7 +142,7 @@ Estimation algorithm: IGLS
          school |       65          2       62.4        198
 -----------------------------------------------------------
 
-Run time (seconds)   =       0.04
+Run time (seconds)   =       0.06
 Number of iterations =          4
 Log likelihood       =  -4658.435
 Deviance             =    9316.87
@@ -180,13 +183,13 @@ Level 1: student             |
 >     level2(school: cons standlrt) batch mcmc(on) initsprevious seed(121211)
  
  --- Begin MLwiN error log --- 
-MLN - Software for N-level analysis.   Fri 09 Oct 2026 13:07:47
+MLN - Software for N-level analysis.   Thu 26 Nov 2026 10:11:32
 
-/var/folders/9j/bw4vdrw94yndry3z9cv8ms1m0000gn/T//St00260.000003
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000003
 
-/var/folders/9j/bw4vdrw94yndry3z9cv8ms1m0000gn/T//St00260.000007
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000007
 
-/var/folders/9j/bw4vdrw94yndry3z9cv8ms1m0000gn/T//St00260.000001
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000001
  --- End MLwiN error log --- 
 
 Warning: getversion plugin could not be loaded
@@ -204,7 +207,7 @@ Estimation algorithm: MCMC
 Burnin                     =        500
 Chain                      =       5000
 Thinning                   =          1
-Run time (seconds)         =       .528
+Run time (seconds)         =       .696
 Deviance (dbar)            =    9122.42
 Deviance (thetabar)        =    9031.09
 Effective no. of pars (pd) =      91.34
@@ -251,13 +254,13 @@ Level 1: student             |
 >     level2(school: (cons, eq(1)) (cons, eq(2))) batch
  
  --- Begin MLwiN error log --- 
-MLN - Software for N-level analysis.   Fri 09 Oct 2026 13:07:48
+MLN - Software for N-level analysis.   Thu 26 Nov 2026 10:11:33
 
-/var/folders/9j/bw4vdrw94yndry3z9cv8ms1m0000gn/T//St00260.000002
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000002
 
-/var/folders/9j/bw4vdrw94yndry3z9cv8ms1m0000gn/T//St00260.000006
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000006
 
-/var/folders/9j/bw4vdrw94yndry3z9cv8ms1m0000gn/T//St00260.000007
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000007
  --- End MLwiN error log --- 
 
 Warning: getversion plugin could not be loaded
@@ -272,7 +275,7 @@ Estimation algorithm: IGLS
          school |       73          2       26.1        104
 -----------------------------------------------------------
 
-Run time (seconds)   =       0.09
+Run time (seconds)   =       0.15
 Number of iterations =          4
 Log likelihood       = -13400.244
 Deviance             =  26800.488
@@ -331,13 +334,13 @@ Please compare with default output which reports median & centiles.
 >     level2(school: (cons, eq(1)) (cons, eq(2))) batch
  
  --- Begin MLwiN error log --- 
-MLN - Software for N-level analysis.   Fri 09 Oct 2026 13:07:48
+MLN - Software for N-level analysis.   Thu 26 Nov 2026 10:11:33
 
-/var/folders/9j/bw4vdrw94yndry3z9cv8ms1m0000gn/T//St00260.000002
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000002
 
-/var/folders/9j/bw4vdrw94yndry3z9cv8ms1m0000gn/T//St00260.000006
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000006
 
-/var/folders/9j/bw4vdrw94yndry3z9cv8ms1m0000gn/T//St00260.000007
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000007
  --- End MLwiN error log --- 
 
 Warning: getversion plugin could not be loaded
@@ -352,7 +355,7 @@ Estimation algorithm: IGLS
          school |       73          2       26.1        104
 -----------------------------------------------------------
 
-Run time (seconds)   =       0.09
+Run time (seconds)   =       0.13
 Number of iterations =          4
 Log likelihood       = -13400.244
 Deviance             =  26800.488
@@ -402,15 +405,15 @@ Level 1: student             |
 > seed(121211)
  
  --- Begin MLwiN error log --- 
-MLN - Software for N-level analysis.   Fri 09 Oct 2026 13:07:48
+MLN - Software for N-level analysis.   Thu 26 Nov 2026 10:11:33
 
-/var/folders/9j/bw4vdrw94yndry3z9cv8ms1m0000gn/T//St00260.000003
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000003
 
-/var/folders/9j/bw4vdrw94yndry3z9cv8ms1m0000gn/T//St00260.000007
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000007
 
-/var/folders/9j/bw4vdrw94yndry3z9cv8ms1m0000gn/T//St00260.000008
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000008
 
-/var/folders/9j/bw4vdrw94yndry3z9cv8ms1m0000gn/T//St00260.000001
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000001
  --- End MLwiN error log --- 
 
 Warning: getversion plugin could not be loaded
@@ -428,7 +431,7 @@ Estimation algorithm: MCMC
 Burnin                     =        500
 Chain                      =       5000
 Thinning                   =          1
-Run time (seconds)         =       .999
+Run time (seconds)         =       1.43
 Deviance (dbar)            =   29388.29
 Deviance (thetabar)        =   28877.57
 Effective no. of pars (pd) =     510.73
@@ -474,8 +477,8 @@ Level 1: student             |
 . webuse nlswork, clear
 (National Longitudinal Survey of Young Women, 14-24 years old in 1968)
 
-. version 12: xtmixed ln_w grade age c.age#c.age ttl_exp tenure c.tenure#c.tenu
-> re || idcode: tenure, cov(uns) var
+. version 12: xtmixed ln_wage grade age c.age#c.age ttl_exp tenure c.tenure#c.t
+> enure || idcode: tenure, cov(uns) var
 
 Performing EM optimization: 
 
@@ -536,8 +539,8 @@ Note: LR test is conservative and provided only for reference.
       tenure |   1.392978                 .2382027            2.638403
 ------------------------------------------------------------------------------
 
-. version 13: mixed ln_w grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure
->  || idcode: tenure, cov(uns)
+. version 13: mixed ln_wage grade age c.age#c.age ttl_exp tenure c.tenure#c.ten
+> ure || idcode: tenure, cov(uns)
 
 Performing EM optimization: 
 
@@ -598,8 +601,8 @@ Note: LR test is conservative and provided only for reference.
       tenure |   1.392978                 .2382027            2.638403
 ------------------------------------------------------------------------------
 
-. mixed ln_w grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || idcode: 
-> tenure, cov(uns)
+. mixed ln_wage grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || idcod
+> e: tenure, cov(uns)
 
 Performing EM optimization ...
 
@@ -1028,8 +1031,8 @@ Note: LR test is conservative and provided only for reference.
 . webuse nlswork, clear
 (National Longitudinal Survey of Young Women, 14-24 years old in 1968)
 
-. version 12: xtmixed ln_w grade age || idcode: tenure union, cov(uns) || idcod
-> e: race, cov(uns) var
+. version 12: xtmixed ln_wage grade age || idcode: tenure union, cov(uns) || id
+> code: race, cov(uns) var
 
 Performing EM optimization: 
 
@@ -1098,8 +1101,8 @@ Note: LR test is conservative and provided only for reference.
        _cons |  -.2554899                -.4841479           -.1141768
 ------------------------------------------------------------------------------
 
-. version 13: mixed ln_w grade age || idcode: tenure union, cov(uns) || idcode:
->  race, cov(uns)
+. version 13: mixed ln_wage grade age || idcode: tenure union, cov(uns) || idco
+> de: race, cov(uns)
 
 Performing EM optimization: 
 
@@ -1168,8 +1171,8 @@ Note: LR test is conservative and provided only for reference.
        _cons |  -.2554899                -.4841479           -.1141768
 ------------------------------------------------------------------------------
 
-. mixed ln_w grade age || idcode: tenure union, cov(uns) || idcode: race, cov(u
-> ns)
+. mixed ln_wage grade age || idcode: tenure union, cov(uns) || idcode: race, co
+> v(uns)
 
 Performing EM optimization ...
 
@@ -1240,7 +1243,8 @@ Note: LR test is conservative and provided only for reference.
 . 
 end of do-file
       name:  reffadjustsim
-       log:  /Users/tom/Documents/GitHub/reffadjust/cscripts/reffadjustsim.log
+       log:  /Users/eptmp/Documents/GitHub/reffadjust/cscripts/reffadjustsim.lo
+> g
   log type:  text
- closed on:   9 Oct 2026, 14:08:50
+ closed on:  26 Nov 2026, 10:12:47
 -------------------------------------------------------------------------------
