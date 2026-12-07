@@ -237,22 +237,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li>read in data</li>
 </ul>
-<div id="8a9366fc" class="cell" data-execution_count="2">
+<div id="afd5cdda" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> https:<span class="co">//www.bristol.ac.uk/cmm/media/runmlwin/tutorial, clear</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>fit model using MLwiN via <code>runmlwin</code></li>
 </ul>
-<div id="21380ed7" class="cell" data-execution_count="3">
+<div id="1de7081c" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>runmlwin normexam cons standlrt, level1(student: cons) level2(school:cons standlrt) batch</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> 
  --- Begin MLwiN error log --- 
-MLN - Software for N-level analysis.   Mon 07 Dec 2026 09:53:15
+MLN - Software for N-level analysis.   Mon 07 Dec 2026 10:06:52
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St59163_hruw.000003
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St66931_ebax.000003
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St59163_hruw.000007
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St66931_ebax.000007
  --- End MLwiN error log --- 
 
 Warning: getversion plugin could not be loaded
@@ -267,7 +267,7 @@ Estimation algorithm: IGLS
          school |       65          2       62.4        198
 -----------------------------------------------------------
 
-Run time (seconds)   =       0.12
+Run time (seconds)   =       0.13
 Number of iterations =          4
 Log likelihood       =  -4658.435
 Deviance             =    9316.87
@@ -300,7 +300,7 @@ Execution completed</code></pre>
 <ul>
 <li>report coefficient and delta-method confidence interval</li>
 </ul>
-<div id="61fa0136" class="cell" data-execution_count="4">
+<div id="9093c8fb" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>reffadjust4nlcom cons standlrt, eqn(RP2)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">nlcom</span> <span class="ot">`r(beta_standlrt)'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -317,7 +317,7 @@ Execution completed</code></pre>
 <ul>
 <li>compare reporting coefficient as median with 2.5 &amp; 97.5 percentiles</li>
 </ul>
-<div id="2ff4bea9" class="cell" data-execution_count="5">
+<div id="26ba8ca2" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>reffadjustsim cons standlrt, eqn(RP2) <span class="dv">seed</span>(12345)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -332,7 +332,7 @@ Execution completed</code></pre>
 <li>compare reporting coefficient as mean &amp; Wald-type confidence interval</li>
 <li>Warning: mean and Wald-type confidence are inaccurate in this example</li>
 </ul>
-<div id="d2a8e23c" class="cell" data-execution_count="6">
+<div id="102f1f64" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>reffadjustsim cons standlrt, eqn(RP2) <span class="dv">seed</span>(12345) waldtype</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -348,7 +348,7 @@ Please compare with default output which reports median &amp; centiles.</code></
 <ul>
 <li>to view just the coefficient or string expression for the coefficient</li>
 </ul>
-<div id="3f1bd812" class="cell" data-execution_count="7">
+<div id="e29ad1fe" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>reffadjust4nlcom cons standlrt, eqn(RP2)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="ot">`r(beta_standlrt)'</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="kw">mata</span> st_macroexpand(<span class="st">"`r(beta_standlrt)'"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -360,7 +360,7 @@ Please compare with default output which reports median &amp; centiles.</code></
 <ul>
 <li>compare with Bayesian posterior distribution</li>
 </ul>
-<div id="05e9ce5a" class="cell" data-execution_count="8">
+<div id="2bbcaaa7" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>runmlwin normexam cons standlrt, level1(student: cons) level2(school:cons standlrt) batch mcmc(<span class="kw">on</span>) initsprevious <span class="dv">seed</span>(121211)</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>mcmcsum, getchains</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>reffadjust4nlcom cons standlrt, eqn(RP2) mcmcsum</span>
@@ -369,13 +369,13 @@ Please compare with default output which reports median &amp; centiles.</code></
 <div class="cell-output cell-output-stdout">
 <pre><code> 
  --- Begin MLwiN error log --- 
-MLN - Software for N-level analysis.   Mon 07 Dec 2026 09:53:15
+MLN - Software for N-level analysis.   Mon 07 Dec 2026 10:06:53
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St59163_hruw.000007
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St66931_ebax.000007
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St59163_hruw.00000b
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St66931_ebax.00000b
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St59163_hruw.000005
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St66931_ebax.000005
  --- End MLwiN error log --- 
 </code></pre>
 </div>
@@ -513,7 +513,7 @@ Estimation algorithm: MCMC
 Burnin                     =        500
 Chain                      =       5000
 Thinning                   =          1
-Run time (seconds)         =       .687
+Run time (seconds)         =       .676
 Deviance (dbar)            =    9122.42
 Deviance (thetabar)        =    9031.09
 Effective no. of pars (pd) =      91.34
@@ -550,13 +550,13 @@ beta_standlrt|   1.289067    .456183      857   0.001     .4577979       2.279
 <ul>
 <li>read in data</li>
 </ul>
-<div id="546e0951" class="cell" data-execution_count="9">
+<div id="6a61520f" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">use</span> https:<span class="co">//www.bristol.ac.uk/cmm/media/runmlwin/gcsemv1, clear</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ul>
 <li>fit model using MLwiN via <code>runmlwin</code></li>
 </ul>
-<div id="a4377042" class="cell" data-execution_count="10">
+<div id="dd36ee63" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>runmlwin (written cons female, <span class="kw">eq</span>(1)) (csework cons female, <span class="kw">eq</span>(2)), <span class="co">///</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>        level1(student: (cons, <span class="kw">eq</span>(1)) (cons, <span class="kw">eq</span>(2))) <span class="co">///</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>        level2(school: (cons, <span class="kw">eq</span>(1)) (cons, <span class="kw">eq</span>(2))) <span class="co">///</span></span>
@@ -564,13 +564,13 @@ beta_standlrt|   1.289067    .456183      857   0.001     .4577979       2.279
 <div class="cell-output cell-output-stdout">
 <pre><code> 
  --- Begin MLwiN error log --- 
-MLN - Software for N-level analysis.   Mon 07 Dec 2026 09:53:16
+MLN - Software for N-level analysis.   Mon 07 Dec 2026 10:06:54
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St59163_hruw.000006
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St66931_ebax.000006
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St59163_hruw.00000a
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St66931_ebax.00000a
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St59163_hruw.00000b
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St66931_ebax.00000b
  --- End MLwiN error log --- 
 
 Warning: getversion plugin could not be loaded
@@ -585,7 +585,7 @@ Estimation algorithm: IGLS
          school |       73          2       26.1        104
 -----------------------------------------------------------
 
-Run time (seconds)   =       0.18
+Run time (seconds)   =       0.14
 Number of iterations =          4
 Log likelihood       = -13400.244
 Deviance             =  26800.488
@@ -625,7 +625,7 @@ Execution completed</code></pre>
 <ul>
 <li>report coefficient and delta-method confidence interval</li>
 </ul>
-<div id="22c496ff" class="cell" data-execution_count="11">
+<div id="e6435ffc" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>reffadjust4nlcom cons_1 cons_2, eqn(RP2)</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="kw">nlcom</span> <span class="ot">`r(beta_cons_2)'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -642,7 +642,7 @@ Execution completed</code></pre>
 <ul>
 <li>compare reporting coefficient as median with 2.5 and 97.5 percentiles</li>
 </ul>
-<div id="0beb1935" class="cell" data-execution_count="12">
+<div id="0a5dc8f7" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>reffadjustsim cons_1 cons_2, eqn(RP2) <span class="dv">seed</span>(12345)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -656,7 +656,7 @@ Execution completed</code></pre>
 <ul>
 <li>compare reporting coefficient as mean with Wald-type confidence interval</li>
 </ul>
-<div id="ad8b0740" class="cell" data-execution_count="13">
+<div id="7c4e88e9" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>reffadjustsim cons_1 cons_2, eqn(RP2) <span class="dv">seed</span>(12345) waldtype</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -672,7 +672,7 @@ Please compare with default output which reports median &amp; centiles.</code></
 <ul>
 <li>to view just the coefficient or string expression for the coefficient</li>
 </ul>
-<div id="45a6be27" class="cell" data-execution_count="14">
+<div id="33b52510" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>reffadjust4nlcom cons_1 cons_2, eqn(RP2)</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="kw">display</span> <span class="ot">`r(beta_cons_2)'</span></span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="kw">mata</span> st_macroexpand(<span class="st">"`r(beta_cons_2)'"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -684,7 +684,7 @@ Please compare with default output which reports median &amp; centiles.</code></
 <ul>
 <li>compare with Bayesian posterior distribution</li>
 </ul>
-<div id="967ba8e9" class="cell" data-execution_count="15">
+<div id="1cb1cdcf" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>runmlwin (written cons female, <span class="kw">eq</span>(1)) (csework cons female, <span class="kw">eq</span>(2)), <span class="co">///</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>        level1(student: (cons, <span class="kw">eq</span>(1)) (cons, <span class="kw">eq</span>(2))) <span class="co">///</span></span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>        level2(school: (cons, <span class="kw">eq</span>(1)) (cons, <span class="kw">eq</span>(2))) <span class="co">///</span></span>
@@ -696,15 +696,15 @@ Please compare with default output which reports median &amp; centiles.</code></
 <div class="cell-output cell-output-stdout">
 <pre><code> 
  --- Begin MLwiN error log --- 
-MLN - Software for N-level analysis.   Mon 07 Dec 2026 09:53:17
+MLN - Software for N-level analysis.   Mon 07 Dec 2026 10:06:54
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St59163_hruw.00000a
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St66931_ebax.00000a
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St59163_hruw.00000e
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St66931_ebax.00000e
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St59163_hruw.00000f
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St66931_ebax.00000f
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St59163_hruw.000008
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St66931_ebax.000008
  --- End MLwiN error log --- 
 </code></pre>
 </div>
@@ -842,7 +842,7 @@ Estimation algorithm: MCMC
 Burnin                     =        500
 Chain                      =       5000
 Thinning                   =          1
-Run time (seconds)         =       1.37
+Run time (seconds)         =       1.35
 Deviance (dbar)            =   29388.29
 Deviance (thetabar)        =   28877.57
 Effective no. of pars (pd) =     510.73
@@ -882,7 +882,7 @@ Level 1: student             |
 </section>
 <section id="example-3-based-on-xtmixed-helpfile" class="level2">
 <h2 class="anchored" data-anchor-id="example-3-based-on-xtmixed-helpfile">Example 3: based on xtmixed helpfile</h2>
-<div id="a53c8c92" class="cell" data-execution_count="16">
+<div id="6ac6b129" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="kw">webuse</span> nlswork, <span class="kw">clear</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="kw">version</span> 12: <span class="kw">xtmixed</span> ln_wage grade age c.age#c.age ttl_exp tenure <span class="co">///</span></span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>    c.tenure#c.tenure || idcode: tenure, cov(uns) <span class="kw">var</span></span>
@@ -952,7 +952,7 @@ Note: LR test is conservative and provided only for reference.
 ------------------------------------------------------------------------------</code></pre>
 </div>
 </div>
-<div id="1cc06402" class="cell" data-execution_count="17">
+<div id="1f312a9f" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>mixed ln_wage grade age c.age#c.age ttl_exp tenure c.tenure#c.tenure || <span class="co">///</span></span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>        idcode: tenure, cov(uns)</span>
 <span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>reffadjust4nlcom <span class="dt">_cons</span> tenure, eqn(idcode)</span>
@@ -1022,7 +1022,7 @@ Note: LR test is conservative and provided only for reference.
 </section>
 <section id="example-4-based-on-xtmelogit-helpfile" class="level2">
 <h2 class="anchored" data-anchor-id="example-4-based-on-xtmelogit-helpfile">Example 4: based on xtmelogit helpfile</h2>
-<div id="6bbef4f1" class="cell" data-execution_count="18">
+<div id="9a04d5ac" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="kw">webuse</span> bangladesh, <span class="kw">clear</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="kw">version</span> 12: xtmelogit c_use urban age child* || district: urban, cov(uns) <span class="kw">var</span></span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="kw">version</span> 12: reffadjust4nlcom <span class="dt">_cons</span> urban, eqn(district)</span>
@@ -1090,7 +1090,7 @@ Note: LR test is conservative and provided only for reference.
 ------------------------------------------------------------------------------</code></pre>
 </div>
 </div>
-<div id="09505347" class="cell" data-execution_count="19">
+<div id="eef6149e" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>meqrlogit c_use urban age child* || district: urban, cov(uns)</span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>reffadjust4nlcom <span class="dt">_cons</span> urban, eqn(district)</span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="kw">nlcom</span> <span class="ot">`r(beta_urban)'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1159,7 +1159,7 @@ Note: LR test is conservative and provided only for reference.
 </section>
 <section id="example-5-based-on-xtmepoisson-helpfile" class="level2">
 <h2 class="anchored" data-anchor-id="example-5-based-on-xtmepoisson-helpfile">Example 5: based on xtmepoisson helpfile</h2>
-<div id="d081ff6e" class="cell" data-execution_count="20">
+<div id="203605cf" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="kw">webuse</span> epilepsy, <span class="kw">clear</span></span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="kw">version</span> 12: xtmepoisson seizures treat lbas lbas_trt lage visit || <span class="co">///</span></span>
 <span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>        subject: visit, cov(uns) <span class="kw">var</span> <span class="kw">intpoints</span>(9)</span>
@@ -1225,7 +1225,7 @@ Note: LR test is conservative and provided only for reference.
 ------------------------------------------------------------------------------</code></pre>
 </div>
 </div>
-<div id="cdc2a282" class="cell" data-execution_count="21">
+<div id="b943f538" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>meqrpoisson seizures treat lbas lbas_trt lage visit || subject: visit, <span class="co">///</span></span>
 <span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>    cov(uns) <span class="kw">intpoints</span>(9)</span>
 <span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>reffadjust4nlcom <span class="dt">_cons</span> visit, eqn(subject)</span>
@@ -1292,7 +1292,7 @@ Note: LR test is conservative and provided only for reference.
 </section>
 <section id="example-6-repeated-group-variable" class="level2">
 <h2 class="anchored" data-anchor-id="example-6-repeated-group-variable">Example 6: repeated group variable</h2>
-<div id="7c5588ff" class="cell" data-execution_count="22">
+<div id="d97e93ad" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="kw">webuse</span> nlswork, <span class="kw">clear</span></span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="kw">version</span> 12: <span class="kw">xtmixed</span> ln_wage grade age || idcode: tenure <span class="kw">union</span>, cov(uns) || <span class="co">///</span></span>
 <span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>    idcode: race, cov(uns) <span class="kw">var</span></span>
@@ -1373,7 +1373,7 @@ Note: LR test is conservative and provided only for reference.
 ------------------------------------------------------------------------------</code></pre>
 </div>
 </div>
-<div id="c79b92bd" class="cell" data-execution_count="23">
+<div id="b2dc99c0" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode stata code-with-copy"><code class="sourceCode stata"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>mixed ln_wage grade age || idcode: tenure <span class="kw">union</span>, cov(uns) || idcode: race, <span class="co">///</span></span>
 <span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>    cov(uns)</span>
 <span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>reffadjust4nlcom tenure <span class="kw">union</span>, eqn(idcode) sub(1)</span>
