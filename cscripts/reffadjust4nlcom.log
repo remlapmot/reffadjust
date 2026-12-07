@@ -3,7 +3,7 @@
        log:  /Users/eptmp/Documents/GitHub/reffadjust/cscripts/reffadjust4nlcom
 > .log
   log type:  text
- opened on:  26 Nov 2026, 10:10:17
+ opened on:   7 Dec 2026, 09:48:40
 
 . * 2023-01-25 Examples from reffadjust4nlcom helpfile
 . 
@@ -52,15 +52,15 @@ Serial number: 501909307934
 > andlrt) batch
  
  --- Begin MLwiN error log --- 
-MLN - Software for N-level analysis.   Thu 26 Nov 2026 10:10:18
+MLN - Software for N-level analysis.   Mon 07 Dec 2026 09:48:40
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000002
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St57987_4kne.000002
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000006
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St57987_4kne.000006
  --- End MLwiN error log --- 
 
 Warning: getversion plugin could not be loaded
-MLwiN 3.19 multilevel model                     Number of obs      =      4059
+MLwiN 3.20 multilevel model                     Number of obs      =      4059
 Normal response model (hierarchical)
 Estimation algorithm: IGLS
 
@@ -71,7 +71,7 @@ Estimation algorithm: IGLS
          school |       65          2       62.4        198
 -----------------------------------------------------------
 
-Run time (seconds)   =       0.08
+Run time (seconds)   =       0.11
 Number of iterations =          4
 Log likelihood       =  -4658.435
 Deviance             =    9316.87
@@ -134,17 +134,17 @@ Level 1: student             |
 >     seed(121211)
  
  --- Begin MLwiN error log --- 
-MLN - Software for N-level analysis.   Thu 26 Nov 2026 10:10:18
+MLN - Software for N-level analysis.   Mon 07 Dec 2026 09:48:40
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000003
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St57987_4kne.000003
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000007
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St57987_4kne.000007
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000001
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St57987_4kne.000001
  --- End MLwiN error log --- 
 
 Warning: getversion plugin could not be loaded
-MLwiN 3.19 multilevel model                     Number of obs      =      4059
+MLwiN 3.20 multilevel model                     Number of obs      =      4059
 Normal response model (hierarchical)
 Estimation algorithm: MCMC
 
@@ -158,7 +158,7 @@ Estimation algorithm: MCMC
 Burnin                     =        500
 Chain                      =       5000
 Thinning                   =          1
-Run time (seconds)         =       .683
+Run time (seconds)         =       .681
 Deviance (dbar)            =    9122.42
 Deviance (thetabar)        =    9031.09
 Effective no. of pars (pd) =      91.34
@@ -209,17 +209,17 @@ beta_standlrt|   1.289067    .456183      857   0.001     .4577979       2.279
 >  (cons, eq(2))) batch
  
  --- Begin MLwiN error log --- 
-MLN - Software for N-level analysis.   Thu 26 Nov 2026 10:10:18
+MLN - Software for N-level analysis.   Mon 07 Dec 2026 09:48:41
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000002
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St57987_4kne.000002
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000006
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St57987_4kne.000006
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000007
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St57987_4kne.000007
  --- End MLwiN error log --- 
 
 Warning: getversion plugin could not be loaded
-MLwiN 3.19 multilevel model                     Number of obs      =      1905
+MLwiN 3.20 multilevel model                     Number of obs      =      1905
 Multivariate response model (hierarchical)
 Estimation algorithm: IGLS
 
@@ -300,19 +300,19 @@ Level 1: student             |
 > seed(121211)
  
  --- Begin MLwiN error log --- 
-MLN - Software for N-level analysis.   Thu 26 Nov 2026 10:10:19
+MLN - Software for N-level analysis.   Mon 07 Dec 2026 09:48:41
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000003
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St57987_4kne.000003
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000007
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St57987_4kne.000007
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000008
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St57987_4kne.000008
 
-/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St26822_urht.000001
+/var/folders/kt/7xskrb1n4_x2jkd9lt0rhybh0000gp/T//St57987_4kne.000001
  --- End MLwiN error log --- 
 
 Warning: getversion plugin could not be loaded
-MLwiN 3.19 multilevel model                     Number of obs      =      1905
+MLwiN 3.20 multilevel model                     Number of obs      =      1905
 Multivariate response model (hierarchical)
 Estimation algorithm: MCMC
 
@@ -326,7 +326,7 @@ Estimation algorithm: MCMC
 Burnin                     =        500
 Chain                      =       5000
 Thinning                   =          1
-Run time (seconds)         =       1.34
+Run time (seconds)         =       1.38
 Deviance (dbar)            =   29388.29
 Deviance (thetabar)        =   28877.57
 Effective no. of pars (pd) =     510.73
@@ -1213,5 +1213,5 @@ end of do-file
        log:  /Users/eptmp/Documents/GitHub/reffadjust/cscripts/reffadjust4nlcom
 > .log
   log type:  text
- closed on:  26 Nov 2026, 10:11:31
+ closed on:   7 Dec 2026, 09:49:58
 -------------------------------------------------------------------------------
