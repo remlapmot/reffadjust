@@ -59,6 +59,7 @@ Thanks to Gemma Clayton for discovering that `reffadjustsim` had stopped working
 
 ## Notes
 
+- 2026-12-07 Tested under MLwiN 3.20 and StataNow 19.5 on macOS M3 chip
 - 2026-10-09 Tested under MLwiN 3.19 and StataNow 19.5 on macOS M4 chip
 - 2026-07-20 Tested under MLwiN 3.18 and StataNow 19.5 on macOS M4 chip
 - 2026-07-09 Bug fixes and rerun tests
